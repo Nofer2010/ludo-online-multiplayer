@@ -292,8 +292,8 @@
       border-radius: 16px;
       border: 3px solid #f59e0b;
       box-shadow:
-        0 7px 0 #92400e,
-        0 18px 36px rgba(0, 0, 0, 0.78),
+        0 8px 0 #92400e,
+        0 20px 40px rgba(0, 0, 0, 0.8),
         inset 0 2px 4px rgba(255, 255, 255, 0.25);
       display: flex;
       align-items: center;
@@ -320,7 +320,7 @@
       align-items: center;
       justify-content: center;
       font-size: 11px;
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.75), inset 0 -1px 2px rgba(15, 23, 42, 0.12);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.75), inset 0 -1px 2px rgba(15, 23, 42, 0.14);
     }
 
     .cell.c-red { background: linear-gradient(145deg, #f87171, #dc2626); }
@@ -360,7 +360,7 @@
         #10b981 270deg 360deg
       );
       border: 1.5px solid #0f172a;
-      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.4);
+      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.45), 0 3px 8px rgba(0, 0, 0, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -369,8 +369,8 @@
     }
 
     .center-goal span {
-      font-size: 17px;
-      filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.75));
+      font-size: 18px;
+      filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.8));
     }
 
     /* Kandang Pojok 3D (Yard) */
@@ -384,7 +384,7 @@
       justify-content: center;
       z-index: 3;
       pointer-events: none;
-      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.35), inset 0 -3px 6px rgba(0, 0, 0, 0.35);
+      box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.35), inset 0 -4px 8px rgba(0, 0, 0, 0.38);
     }
 
     .yard-red { bottom: 0; left: 0; background: linear-gradient(145deg, #ef4444, #b91c1c); border-top: 1.5px solid #0f172a; border-right: 1.5px solid #0f172a; }
@@ -402,8 +402,8 @@
       grid-template-rows: 1fr 1fr;
       place-items: center;
       box-shadow:
-        inset 0 3px 8px rgba(0, 0, 0, 0.35),
-        0 2px 4px rgba(255, 255, 255, 0.4);
+        inset 0 4px 9px rgba(0, 0, 0, 0.38),
+        0 2px 4px rgba(255, 255, 255, 0.45);
     }
 
     .yard-slot {
@@ -411,11 +411,11 @@
       height: 62%;
       border-radius: 50%;
       opacity: 0.32;
-      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.45);
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5);
     }
 
     /* =========================================================
-       PION 3D GLOSSY + ANIMASI LOMPAT
+       PION 3D GLOSSY + ANIMASI LOMPAT NYATA
        ========================================================= */
     .token-layer {
       position: absolute;
@@ -426,78 +426,96 @@
 
     .pawn {
       position: absolute;
-      width: 6.2%;
-      height: 6.2%;
-      border-radius: 50% 50% 50% 10%;
-      transform: translate(-50%, -58%) rotate(-45deg);
-      border: 2px solid #ffffff;
-      box-shadow:
-        -3px 5px 7px rgba(0, 0, 0, 0.65),
-        inset 0 4px 5px rgba(255, 255, 255, 0.78),
-        inset 0 -3px 5px rgba(0, 0, 0, 0.45);
-      transition: top 0.17s cubic-bezier(0.22, 1, 0.36, 1), left 0.17s cubic-bezier(0.22, 1, 0.36, 1), transform 0.15s ease;
+      width: 6.4%;
+      height: 6.4%;
+      transition: top 0.2s cubic-bezier(0.22, 1, 0.36, 1), left 0.2s cubic-bezier(0.22, 1, 0.36, 1);
       pointer-events: auto;
       cursor: pointer;
+    }
+
+    /* Bayangan pijakan 3D di bawah pion */
+    .pawn-shadow {
+      position: absolute;
+      bottom: -8%;
+      left: 15%;
+      width: 70%;
+      height: 36%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 0, 0, 0.6) 0%, transparent 72%);
+      transition: transform 0.16s ease, opacity 0.16s ease;
+    }
+
+    /* Badan pin 3D */
+    .pawn-body {
+      position: absolute;
+      inset: 0;
+      border-radius: 50% 50% 50% 8%;
+      transform: translateY(-12%) rotate(-45deg);
+      border: 2px solid #ffffff;
+      box-shadow:
+        -2px 4px 6px rgba(0, 0, 0, 0.55),
+        inset 0 4px 6px rgba(255, 255, 255, 0.85),
+        inset 0 -4px 6px rgba(0, 0, 0, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: transform 0.16s ease;
     }
 
-    .pawn::before {
+    .pawn-body::after {
       content: '';
-      position: absolute;
-      bottom: -35%;
-      left: -35%;
-      width: 75%;
-      height: 75%;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(0,0,0,0.45) 0%, transparent 72%);
-      transform: rotate(45deg);
-      z-index: -1;
-      pointer-events: none;
-    }
-
-    .pawn::after {
-      content: '';
-      width: 42%;
-      height: 42%;
+      width: 44%;
+      height: 44%;
       border-radius: 50%;
       background: radial-gradient(circle at 35% 35%, #ffffff, #cbd5e1);
-      box-shadow: 0 1px 2px rgba(0,0,0,0.4);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
     }
 
-    .pawn.p-red { background: radial-gradient(circle at 30% 30%, #fca5a5, #ef4444 45%, #7f1d1d 100%); }
-    .pawn.p-green { background: radial-gradient(circle at 30% 30%, #6ee7b7, #10b981 45%, #064e3b 100%); }
-    .pawn.p-yellow { background: radial-gradient(circle at 30% 30%, #fef08a, #eab308 45%, #713f12 100%); }
-    .pawn.p-blue { background: radial-gradient(circle at 30% 30%, #93c5fd, #3b82f6 45%, #1e3a8a 100%); }
+    .pawn.p-red .pawn-body { background: radial-gradient(circle at 30% 30%, #fca5a5, #ef4444 45%, #7f1d1d 100%); }
+    .pawn.p-green .pawn-body { background: radial-gradient(circle at 30% 30%, #6ee7b7, #10b981 45%, #064e3b 100%); }
+    .pawn.p-yellow .pawn-body { background: radial-gradient(circle at 30% 30%, #fef08a, #eab308 45%, #713f12 100%); }
+    .pawn.p-blue .pawn-body { background: radial-gradient(circle at 30% 30%, #93c5fd, #3b82f6 45%, #1e3a8a 100%); }
 
+    /* Animasi pion siap dipilih (berkedip & memantul) */
     .pawn.movable {
-      animation: pawnPulse 0.65s infinite alternate;
       z-index: 25 !important;
+    }
+
+    .pawn.movable .pawn-body {
+      animation: pawnReadyBounce 0.55s ease-in-out infinite alternate;
       box-shadow:
         0 0 16px #facc15,
         0 0 0 3px #facc15,
-        -4px 8px 10px rgba(0, 0, 0, 0.7);
+        -3px 6px 8px rgba(0, 0, 0, 0.65);
     }
 
+    @keyframes pawnReadyBounce {
+      0% { transform: translateY(-12%) rotate(-45deg) scale(1.05); }
+      100% { transform: translateY(-38%) rotate(-45deg) scale(1.32); }
+    }
+
+    /* Animasi pion melompat tinggi saat berjalan */
     .pawn.hopping {
-      animation: pawnHop3D 0.18s ease-out;
       z-index: 30 !important;
     }
 
-    @keyframes pawnPulse {
-      from { transform: translate(-50%, -58%) rotate(-45deg) scale(1.06); }
-      to { transform: translate(-50%, -70%) rotate(-45deg) scale(1.3); }
+    .pawn.hopping .pawn-body {
+      animation: pawnJump3D 0.2s cubic-bezier(0.28, 0.84, 0.42, 1);
     }
 
-    @keyframes pawnHop3D {
-      0% { transform: translate(-50%, -58%) rotate(-45deg) scale(1); }
-      50% { transform: translate(-50%, -95%) rotate(-45deg) scale(1.35); }
-      100% { transform: translate(-50%, -58%) rotate(-45deg) scale(1); }
+    .pawn.hopping .pawn-shadow {
+      transform: scale(1.45);
+      opacity: 0.35;
+    }
+
+    @keyframes pawnJump3D {
+      0%   { transform: translateY(-12%) rotate(-45deg) scale(1); }
+      50%  { transform: translateY(-78%) rotate(-45deg) scale(1.48); }
+      100% { transform: translateY(-12%) rotate(-45deg) scale(1); }
     }
 
     /* =========================================================
-       KONTROL DADU KUBUS 3D & STATUS BAWAH
+       KONTROL DADU KUBUS 3D (DIV AGAR 3D TIDAK TERPOTONG CHROME)
        ========================================================= */
     .dice-dock {
       width: 100%;
@@ -530,28 +548,38 @@
     }
 
     .dice-btn {
-      width: 58px;
-      height: 58px;
-      padding: 0;
-      border-radius: 14px;
-      background: linear-gradient(145deg, #1e293b, #0f172a);
+      width: 60px;
+      height: 60px;
+      border-radius: 15px;
+      background: radial-gradient(circle at top, #1e293b, #090d16);
       border: 2.5px solid var(--gold);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55), inset 0 1px 3px rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55), inset 0 1px 3px rgba(255, 255, 255, 0.22);
       flex-shrink: 0;
       cursor: pointer;
-      perspective: 260px;
+      perspective: 240px;
+      -webkit-perspective: 240px;
+      transition: opacity 0.2s ease, transform 0.12s ease;
     }
 
-    .dice-btn:not(:disabled) {
-      animation: diceReadyGlow 1.3s ease-in-out infinite alternate;
+    .dice-btn:active:not(.disabled) {
+      transform: scale(0.93);
+    }
+
+    .dice-btn.disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .dice-btn:not(.disabled):not(.rolling) {
+      animation: diceReadyGlow 1.1s ease-in-out infinite alternate;
     }
 
     @keyframes diceReadyGlow {
-      from { box-shadow: 0 6px 16px rgba(245, 158, 11, 0.35); }
-      to { box-shadow: 0 0 18px rgba(250, 204, 21, 0.85); }
+      from { box-shadow: 0 6px 16px rgba(245, 158, 11, 0.35); border-color: #f59e0b; }
+      to { box-shadow: 0 0 20px rgba(250, 204, 21, 0.95); border-color: #fef08a; }
     }
 
     .cube-3d {
@@ -559,23 +587,28 @@
       height: 36px;
       position: relative;
       transform-style: preserve-3d;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-      transform: rotateX(-18deg) rotateY(24deg);
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: rotateX(-22deg) rotateY(28deg);
     }
 
     .dice-btn.rolling .cube-3d {
-      animation: cubeSpin3D 0.36s linear infinite;
+      transition: none;
+      animation: cubeTumble3D 0.32s linear infinite;
     }
 
-    @keyframes cubeSpin3D {
-      0%   { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1.08); }
-      33%  { transform: rotateX(240deg) rotateY(140deg) rotateZ(90deg) scale(1.16); }
-      66%  { transform: rotateX(480deg) rotateY(290deg) rotateZ(210deg) scale(1.08); }
-      100% { transform: rotateX(720deg) rotateY(360deg) rotateZ(360deg) scale(1.08); }
+    @keyframes cubeTumble3D {
+      0%   { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1.1); }
+      25%  { transform: rotateX(180deg) rotateY(90deg) rotateZ(45deg) scale(1.22); }
+      50%  { transform: rotateX(360deg) rotateY(180deg) rotateZ(180deg) scale(1.1); }
+      75%  { transform: rotateX(540deg) rotateY(270deg) rotateZ(270deg) scale(1.22); }
+      100% { transform: rotateX(720deg) rotateY(360deg) rotateZ(360deg) scale(1.1); }
     }
 
     .cube-face {
       position: absolute;
+      top: 0;
+      left: 0;
       width: 36px;
       height: 36px;
       border-radius: 7px;
@@ -587,14 +620,16 @@
       grid-template-rows: repeat(3, 1fr);
       padding: 4px;
       place-items: center;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
     }
 
     .pip {
-      width: 6px;
-      height: 6px;
+      width: 6.2px;
+      height: 6.2px;
       border-radius: 50%;
       background: #0f172a;
-      box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.8);
+      box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.85);
     }
 
     .pip.red-pip {
@@ -845,7 +880,7 @@
         <div class="status-main" id="status-main">Giliran Merah</div>
         <div class="status-sub" id="status-sub">Ketuk dadu di kanan untuk mengocok!</div>
       </div>
-      <button class="dice-btn" id="dice-btn" onclick="onRollDiceClick()" aria-label="Kocok Dadu 3D">
+      <div role="button" tabindex="0" class="dice-btn" id="dice-btn" onclick="onRollDiceClick()" aria-label="Kocok Dadu 3D">
         <div class="cube-3d" id="cube-3d">
           <!-- Face 1 -->
           <div class="cube-face face-1">
@@ -884,7 +919,7 @@
             <span class="pip red-pip"></span><span></span><span class="pip red-pip"></span>
           </div>
         </div>
-      </button>
+      </div>
     </div>
   </div>
 
@@ -1145,7 +1180,7 @@
        4. ROTASI KUBUS DADU 3D & STATE LUDO
        ========================================================= */
     const CUBE_ROTATIONS = {
-      0: 'rotateX(-18deg) rotateY(24deg)',
+      0: 'rotateX(-22deg) rotateY(28deg)',
       1: 'rotateX(0deg) rotateY(0deg)',
       2: 'rotateX(0deg) rotateY(-90deg)',
       3: 'rotateX(-90deg) rotateY(0deg)',
@@ -1259,6 +1294,8 @@
     }
 
     function onRollDiceClick() {
+      const diceBtn = document.getElementById('dice-btn');
+      if (diceBtn && diceBtn.classList.contains('disabled')) return;
       if (ludoState.winner || ludoState.rolling || ludoState.hasRolled || isAnimatingMove) return;
       if (ludoState.turnColor !== ludoState.myColor) return;
       executeRollDice();
@@ -1274,7 +1311,7 @@
         ticks++;
         playTone(300 + ticks * 42, 'square', 0.045, 0.18);
 
-        if (ticks >= 9) {
+        if (ticks >= 10) {
           clearInterval(anim);
           ludoState.rolling = false;
           const rolled = Math.floor(Math.random() * 6) + 1;
@@ -1305,7 +1342,7 @@
             ludoState.statusMain = `${pName} dapat angka ${rolled}!`;
             ludoState.statusSub = 'Menjalankan pion...';
             syncOrRender();
-            setTimeout(() => movePawnAnimated(cur, movable[0]), 360);
+            setTimeout(() => movePawnAnimated(cur, movable[0]), 380);
           } else {
             ludoState.statusMain = `${pName} dapat angka ${rolled}!`;
             ludoState.statusSub = ludoState.isBot[cur]
@@ -1335,27 +1372,27 @@
       isAnimatingMove = true;
       clearInterval(hopTimer);
 
-      // Jika keluar dari kandang (-1 -> 0), langsung melompat 1 kali ke titik Start
+      // Keluar dari kandang (-1 -> 0) dengan lompatan 3D ke petak Start
       if (startStep === -1) {
         ludoState.pawns[color][pawnIdx] = 0;
         hoppingPawnKey = `${color}_${pawnIdx}`;
-        playTone(520, 'triangle', 0.12, 0.34);
+        playTone(540, 'triangle', 0.13, 0.34);
         renderAll();
         setTimeout(() => {
           hoppingPawnKey = null;
           isAnimatingMove = false;
           finalizePawnArrival(color, pawnIdx, 0, dice);
-        }, 230);
+        }, 260);
         return;
       }
 
-      // Melompat petak demi petak menuju targetStep
+      // Melompat satu per satu petak menuju targetStep
       let currentStep = startStep;
       hopTimer = setInterval(() => {
         currentStep++;
         ludoState.pawns[color][pawnIdx] = currentStep;
         hoppingPawnKey = `${color}_${pawnIdx}`;
-        playTone(430 + (currentStep - startStep) * 28, 'triangle', 0.08, 0.28);
+        playTone(430 + (currentStep - startStep) * 30, 'triangle', 0.08, 0.28);
         renderAll();
 
         if (currentStep >= targetStep) {
@@ -1364,16 +1401,15 @@
             hoppingPawnKey = null;
             isAnimatingMove = false;
             finalizePawnArrival(color, pawnIdx, targetStep, dice);
-          }, 190);
+          }, 210);
         }
-      }, 185);
+      }, 210);
     }
 
     function finalizePawnArrival(color, pawnIdx, nextStep, dice) {
       let extraTurn = (dice === 6);
       let eventNote = '';
 
-      // Cek tendang pion lawan di jalur utama (0..50)
       if (nextStep >= 0 && nextStep <= 50) {
         const myMainIdx = (START_OFFSET[color] + nextStep) % 52;
         if (!SAFE_MAIN_INDICES.has(myMainIdx)) {
@@ -1395,14 +1431,12 @@
         }
       }
 
-      // Cek pion masuk finis (step 56)
       if (nextStep === 56) {
         extraTurn = true;
         eventNote = `👑 1 Pion ${COLOR_LABELS[color]} masuk Finis! Bonus lempar dadu!`;
         playTone(680, 'sine', 0.25, 0.35);
       }
 
-      // Cek menang (4 pion finis)
       const finishedTotal = ludoState.pawns[color].filter(s => s === 56).length;
       if (finishedTotal === 4) {
         ludoState.winner = color;
@@ -1513,9 +1547,9 @@
         cubeEl.style.transform = CUBE_ROTATIONS[ludoState.diceValue] || CUBE_ROTATIONS[0];
       }
       const canRoll = !ludoState.winner && !ludoState.rolling && !ludoState.hasRolled && !isAnimatingMove && ludoState.turnColor === ludoState.myColor;
-      diceBtn.disabled = !canRoll;
+      diceBtn.classList.toggle('disabled', !canRoll);
 
-      // Render 16 Pion 3D (pertahankan elemen DOM agar transisi CSS top/left mulus)
+      // Render 16 Pion 3D dengan struktur shadow + body
       const layer = document.getElementById('token-layer');
       const movableNow = (ludoState.hasRolled && ludoState.turnColor === ludoState.myColor && !ludoState.winner && !isAnimatingMove)
         ? getMovablePawnIndices(ludoState.myColor, ludoState.diceValue)
@@ -1544,6 +1578,7 @@
             pawn = document.createElement('div');
             pawn.className = `pawn p-${item.col}`;
             pawn.setAttribute('data-pawn', pawnKey);
+            pawn.innerHTML = '<div class="pawn-shadow"></div><div class="pawn-body"></div>';
             layer.appendChild(pawn);
           }
 
@@ -1564,12 +1599,12 @@
 
           pawn.style.left = `${leftPct}%`;
           pawn.style.top = `${topPct}%`;
+          pawn.style.transform = 'translate(-50%, -50%)';
           pawn.style.zIndex = hoppingPawnKey === pawnKey ? 30 : (isMovable ? 25 : (10 + stackIdx));
           pawn.onclick = () => onPawnClick(item.col, item.idx);
         });
       });
 
-      // Hapus pion warna non-aktif (misal saat mode 1v1)
       layer.querySelectorAll('[data-pawn]').forEach(el => {
         if (!activeKeys.has(el.getAttribute('data-pawn'))) el.remove();
       });
