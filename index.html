@@ -415,7 +415,7 @@
     }
 
     /* =========================================================
-       PION 3D GLOSSY + ANIMASI LOMPAT NYATA
+       PION MODERN 3D (GLASS-METALLIC CAPSULE + ANIMASI 60FPS)
        ========================================================= */
     .token-layer {
       position: absolute;
@@ -428,94 +428,102 @@
       position: absolute;
       width: 6.4%;
       height: 6.4%;
-      transition: top 0.2s cubic-bezier(0.22, 1, 0.36, 1), left 0.2s cubic-bezier(0.22, 1, 0.36, 1);
       pointer-events: auto;
       cursor: pointer;
+      will-change: left, top;
     }
 
-    /* Bayangan pijakan 3D di bawah pion */
+    /* Bayangan elips 3D di permukaan papan */
     .pawn-shadow {
       position: absolute;
-      bottom: -8%;
-      left: 15%;
-      width: 70%;
+      bottom: -6%;
+      left: 12%;
+      width: 76%;
       height: 36%;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(0, 0, 0, 0.6) 0%, transparent 72%);
-      transition: transform 0.16s ease, opacity 0.16s ease;
+      background: radial-gradient(circle, rgba(15, 23, 42, 0.72) 0%, rgba(15, 23, 42, 0.25) 55%, transparent 75%);
+      transform-origin: center;
+      will-change: transform, opacity;
     }
 
-    /* Badan pin 3D */
+    /* Badan Pion Modern: Cincin Chrome Putih + Kubah Kaca 3D + Inti Berlian */
     .pawn-body {
       position: absolute;
-      inset: 0;
-      border-radius: 50% 50% 50% 8%;
-      transform: translateY(-12%) rotate(-45deg);
-      border: 2px solid #ffffff;
+      inset: 4%;
+      border-radius: 50%;
+      border: 2.2px solid #ffffff;
       box-shadow:
-        -2px 4px 6px rgba(0, 0, 0, 0.55),
-        inset 0 4px 6px rgba(255, 255, 255, 0.85),
+        0 3px 0 rgba(15, 23, 42, 0.55),
+        0 6px 10px rgba(0, 0, 0, 0.55),
+        inset 0 3px 5px rgba(255, 255, 255, 0.85),
         inset 0 -4px 6px rgba(0, 0, 0, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.16s ease;
+      will-change: transform;
     }
 
+    /* Kilau kaca lengkung di bagian atas pion */
+    .pawn-body::before {
+      content: '';
+      position: absolute;
+      top: 10%;
+      left: 20%;
+      width: 60%;
+      height: 32%;
+      border-radius: 50%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0));
+      pointer-events: none;
+    }
+
+    /* Inti permata menyala di tengah pion */
     .pawn-body::after {
       content: '';
-      width: 44%;
-      height: 44%;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #ffffff, #cbd5e1);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+      width: 38%;
+      height: 38%;
+      border-radius: 30%;
+      transform: rotate(45deg);
+      background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 60%, #cbd5e1 100%);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4), inset 0 1px 2px #ffffff;
     }
 
-    .pawn.p-red .pawn-body { background: radial-gradient(circle at 30% 30%, #fca5a5, #ef4444 45%, #7f1d1d 100%); }
-    .pawn.p-green .pawn-body { background: radial-gradient(circle at 30% 30%, #6ee7b7, #10b981 45%, #064e3b 100%); }
-    .pawn.p-yellow .pawn-body { background: radial-gradient(circle at 30% 30%, #fef08a, #eab308 45%, #713f12 100%); }
-    .pawn.p-blue .pawn-body { background: radial-gradient(circle at 30% 30%, #93c5fd, #3b82f6 45%, #1e3a8a 100%); }
+    .pawn.p-red .pawn-body {
+      background: radial-gradient(circle at 35% 28%, #fda4af 0%, #ef4444 48%, #991b1b 100%);
+    }
+    .pawn.p-green .pawn-body {
+      background: radial-gradient(circle at 35% 28%, #6ee7b7 0%, #10b981 48%, #065f46 100%);
+    }
+    .pawn.p-yellow .pawn-body {
+      background: radial-gradient(circle at 35% 28%, #fef08a 0%, #eab308 48%, #854d0e 100%);
+    }
+    .pawn.p-blue .pawn-body {
+      background: radial-gradient(circle at 35% 28%, #93c5fd 0%, #3b82f6 48%, #1e40af 100%);
+    }
 
-    /* Animasi pion siap dipilih (berkedip & memantul) */
+    /* Animasi pion siap dipilih (berdenyut halus + halo emas) */
     .pawn.movable {
       z-index: 25 !important;
     }
 
     .pawn.movable .pawn-body {
-      animation: pawnReadyBounce 0.55s ease-in-out infinite alternate;
-      box-shadow:
-        0 0 16px #facc15,
-        0 0 0 3px #facc15,
-        -3px 6px 8px rgba(0, 0, 0, 0.65);
+      animation: modernPawnPulse 0.65s ease-in-out infinite alternate;
+      border-color: #fef08a;
     }
 
-    @keyframes pawnReadyBounce {
-      0% { transform: translateY(-12%) rotate(-45deg) scale(1.05); }
-      100% { transform: translateY(-38%) rotate(-45deg) scale(1.32); }
-    }
-
-    /* Animasi pion melompat tinggi saat berjalan */
-    .pawn.hopping {
-      z-index: 30 !important;
-    }
-
-    .pawn.hopping .pawn-body {
-      animation: pawnJump3D 0.2s cubic-bezier(0.28, 0.84, 0.42, 1);
-    }
-
-    .pawn.hopping .pawn-shadow {
-      transform: scale(1.45);
-      opacity: 0.35;
-    }
-
-    @keyframes pawnJump3D {
-      0%   { transform: translateY(-12%) rotate(-45deg) scale(1); }
-      50%  { transform: translateY(-78%) rotate(-45deg) scale(1.48); }
-      100% { transform: translateY(-12%) rotate(-45deg) scale(1); }
+    @keyframes modernPawnPulse {
+      0% {
+        transform: translateY(-2%) scale(1.04);
+        box-shadow: 0 0 8px #facc15, 0 0 0 2px #facc15, 0 5px 8px rgba(0, 0, 0, 0.6);
+      }
+      100% {
+        transform: translateY(-22%) scale(1.24);
+        box-shadow: 0 0 18px #fef08a, 0 0 0 3.5px #facc15, 0 10px 14px rgba(0, 0, 0, 0.65);
+      }
     }
 
     /* =========================================================
-       KONTROL DADU KUBUS 3D (DIV AGAR 3D TIDAK TERPOTONG CHROME)
+       KONTROL DADU KUBUS 3D
        ========================================================= */
     .dice-dock {
       width: 100%;
@@ -1064,10 +1072,18 @@
       await auth.signOut();
     }
 
-    function backToHome() {
+    function cancelActiveAnimations() {
       clearTimeout(botTimer);
-      clearInterval(hopTimer);
+      if (activeAnimRaf) {
+        cancelAnimationFrame(activeAnimRaf);
+        activeAnimRaf = null;
+      }
       isAnimatingMove = false;
+      animatingPawnOverride = null;
+    }
+
+    function backToHome() {
+      cancelActiveAnimations();
       document.getElementById('result-modal').classList.remove('show');
       document.getElementById('home-screen').classList.remove('hidden');
     }
@@ -1214,9 +1230,10 @@
     };
 
     let botTimer = null;
-    let hopTimer = null;
+    let activeAnimRaf = null;
     let isAnimatingMove = false;
-    let hoppingPawnKey = null;
+    // Menyimpan koordinat & tinggi lompatan real-time pion yang sedang bergerak 60FPS
+    let animatingPawnOverride = null; // { key, r, c, liftPct, scale }
     let roomListenerRef = null;
 
     function getMovablePawnIndices(color, dice) {
@@ -1245,10 +1262,7 @@
 
     function startSoloLudo(count = 4) {
       leaveOnlineRoom(true);
-      clearTimeout(botTimer);
-      clearInterval(hopTimer);
-      isAnimatingMove = false;
-      hoppingPawnKey = null;
+      cancelActiveAnimations();
 
       document.getElementById('home-screen').classList.add('hidden');
       document.getElementById('result-modal').classList.remove('show');
@@ -1342,12 +1356,12 @@
             ludoState.statusMain = `${pName} dapat angka ${rolled}!`;
             ludoState.statusSub = 'Menjalankan pion...';
             syncOrRender();
-            setTimeout(() => movePawnAnimated(cur, movable[0]), 380);
+            setTimeout(() => movePawnSmooth60FPS(cur, movable[0]), 320);
           } else {
             ludoState.statusMain = `${pName} dapat angka ${rolled}!`;
             ludoState.statusSub = ludoState.isBot[cur]
               ? `${pName} memilih pion...`
-              : 'Ketuk pion yang berkedip untuk jalan!';
+              : 'Ketuk pion yang menyala untuk jalan!';
             syncOrRender();
           }
         }
@@ -1359,10 +1373,13 @@
       if (color !== ludoState.myColor || ludoState.turnColor !== ludoState.myColor) return;
       const movable = getMovablePawnIndices(color, ludoState.diceValue);
       if (!movable.includes(pawnIdx)) return;
-      movePawnAnimated(color, pawnIdx);
+      movePawnSmooth60FPS(color, pawnIdx);
     }
 
-    function movePawnAnimated(color, pawnIdx) {
+    /* =========================================================
+       ANIMASI JALAN PION HALUS 60 FPS (INTERPOLASI PARABOLA)
+       ========================================================= */
+    function movePawnSmooth60FPS(color, pawnIdx) {
       if (ludoState.winner || !ludoState.hasRolled || isAnimatingMove) return;
       const dice = ludoState.diceValue;
       const startStep = ludoState.pawns[color][pawnIdx];
@@ -1370,40 +1387,79 @@
       if (targetStep > 56) return;
 
       isAnimatingMove = true;
-      clearInterval(hopTimer);
+      const pawnKey = `${color}_${pawnIdx}`;
 
-      // Keluar dari kandang (-1 -> 0) dengan lompatan 3D ke petak Start
+      // Susun daftar titik koordinat petak demi petak yang dilewati pion
+      const waypoints = [getPawnGridPos(color, pawnIdx, startStep)];
       if (startStep === -1) {
-        ludoState.pawns[color][pawnIdx] = 0;
-        hoppingPawnKey = `${color}_${pawnIdx}`;
-        playTone(540, 'triangle', 0.13, 0.34);
-        renderAll();
-        setTimeout(() => {
-          hoppingPawnKey = null;
-          isAnimatingMove = false;
-          finalizePawnArrival(color, pawnIdx, 0, dice);
-        }, 260);
-        return;
+        waypoints.push(getPawnGridPos(color, pawnIdx, 0));
+      } else {
+        for (let s = startStep + 1; s <= targetStep; s++) {
+          waypoints.push(getPawnGridPos(color, pawnIdx, s));
+        }
       }
 
-      // Melompat satu per satu petak menuju targetStep
-      let currentStep = startStep;
-      hopTimer = setInterval(() => {
-        currentStep++;
-        ludoState.pawns[color][pawnIdx] = currentStep;
-        hoppingPawnKey = `${color}_${pawnIdx}`;
-        playTone(430 + (currentStep - startStep) * 30, 'triangle', 0.08, 0.28);
+      const segmentCount = waypoints.length - 1;
+      // Durasi per langkah: keluar kandang 320ms, jalan per petak 210ms
+      const msPerStep = startStep === -1 ? 320 : 210;
+      const totalDuration = segmentCount * msPerStep;
+      let startTime = null;
+      let lastSoundStep = -1;
+
+      function easeInOutSine(t) {
+        return -(Math.cos(Math.PI * t) - 1) / 2;
+      }
+
+      function frameLoop(now) {
+        if (!startTime) startTime = now;
+        const elapsed = now - startTime;
+        const rawProgress = Math.min(elapsed / totalDuration, 1);
+
+        const exactSegment = rawProgress * segmentCount;
+        const segIdx = Math.min(Math.floor(exactSegment), segmentCount - 1);
+        const segLocalT = exactSegment - segIdx;
+
+        // Bunyi langkah lembut setiap mulai melompat ke petak berikutnya
+        if (segIdx !== lastSoundStep) {
+          lastSoundStep = segIdx;
+          playTone(440 + segIdx * 32, 'triangle', 0.08, 0.25);
+        }
+
+        const easedT = easeInOutSine(segLocalT);
+        const [r1, c1] = waypoints[segIdx];
+        const [r2, c2] = waypoints[segIdx + 1];
+
+        const curR = r1 + (r2 - r1) * easedT;
+        const curC = c1 + (c2 - c1) * easedT;
+
+        // Kurva lompatan parabola halus (0 di awal/akhir petak, puncak 1 di tengah)
+        const arc = Math.sin(segLocalT * Math.PI);
+        const liftPct = arc * 48;     // Mengangkat badan pion ke atas
+        const scale = 1 + arc * 0.34; // Efek mendekat ke kamera saat melompat
+
+        animatingPawnOverride = {
+          key: pawnKey,
+          r: curR,
+          c: curC,
+          liftPct,
+          scale,
+          arc
+        };
+
         renderAll();
 
-        if (currentStep >= targetStep) {
-          clearInterval(hopTimer);
-          setTimeout(() => {
-            hoppingPawnKey = null;
-            isAnimatingMove = false;
-            finalizePawnArrival(color, pawnIdx, targetStep, dice);
-          }, 210);
+        if (rawProgress < 1) {
+          activeAnimRaf = requestAnimationFrame(frameLoop);
+        } else {
+          activeAnimRaf = null;
+          animatingPawnOverride = null;
+          isAnimatingMove = false;
+          ludoState.pawns[color][pawnIdx] = targetStep;
+          finalizePawnArrival(color, pawnIdx, targetStep, dice);
         }
-      }, 210);
+      }
+
+      activeAnimRaf = requestAnimationFrame(frameLoop);
     }
 
     function finalizePawnArrival(color, pawnIdx, nextStep, dice) {
@@ -1519,7 +1575,7 @@
             }
             if (score > bestScore) { bestScore = score; bestIdx = idx; }
           }
-          movePawnAnimated(cur, bestIdx);
+          movePawnSmooth60FPS(cur, bestIdx);
         }
       }, 650);
     }
@@ -1549,7 +1605,7 @@
       const canRoll = !ludoState.winner && !ludoState.rolling && !ludoState.hasRolled && !isAnimatingMove && ludoState.turnColor === ludoState.myColor;
       diceBtn.classList.toggle('disabled', !canRoll);
 
-      // Render 16 Pion 3D dengan struktur shadow + body
+      // Render 16 Pion Modern 3D
       const layer = document.getElementById('token-layer');
       const movableNow = (ludoState.hasRolled && ludoState.turnColor === ludoState.myColor && !ludoState.winner && !isAnimatingMove)
         ? getMovablePawnIndices(ludoState.myColor, ludoState.diceValue)
@@ -1558,6 +1614,10 @@
       const cellGroups = {};
       ludoState.activeColors.forEach(col => {
         for (let i = 0; i < 4; i++) {
+          const pawnKey = `${col}_${i}`;
+          if (animatingPawnOverride && animatingPawnOverride.key === pawnKey) {
+            continue; // Pion yang sedang terbang 60FPS dirender langsung dari koordinat animasi
+          }
           const step = ludoState.pawns[col][i];
           const [r, c] = getPawnGridPos(col, i, step);
           const key = `${r.toFixed(1)}_${c.toFixed(1)}`;
@@ -1568,6 +1628,7 @@
 
       const activeKeys = new Set();
 
+      // Render pion statis yang berada di petak
       Object.values(cellGroups).forEach(group => {
         group.forEach((item, stackIdx) => {
           const pawnKey = `${item.col}_${item.idx}`;
@@ -1585,10 +1646,12 @@
           const isMovable = (item.col === ludoState.myColor && movableNow.includes(item.idx));
           pawn.classList.toggle('movable', isMovable);
 
-          if (hoppingPawnKey === pawnKey) {
-            pawn.classList.remove('hopping');
-            void pawn.offsetWidth;
-            pawn.classList.add('hopping');
+          const body = pawn.querySelector('.pawn-body');
+          const shadow = pawn.querySelector('.pawn-shadow');
+          if (body && !isMovable) body.style.transform = '';
+          if (shadow) {
+            shadow.style.transform = '';
+            shadow.style.opacity = '';
           }
 
           const offsetX = group.length > 1 ? ((stackIdx % 2 === 0 ? -1 : 1) * 1.1) : 0;
@@ -1600,10 +1663,44 @@
           pawn.style.left = `${leftPct}%`;
           pawn.style.top = `${topPct}%`;
           pawn.style.transform = 'translate(-50%, -50%)';
-          pawn.style.zIndex = hoppingPawnKey === pawnKey ? 30 : (isMovable ? 25 : (10 + stackIdx));
+          pawn.style.zIndex = isMovable ? 25 : (10 + stackIdx);
           pawn.onclick = () => onPawnClick(item.col, item.idx);
         });
       });
+
+      // Render pion yang sedang melompat halus 60FPS
+      if (animatingPawnOverride) {
+        const ov = animatingPawnOverride;
+        activeKeys.add(ov.key);
+        const [col] = ov.key.split('_');
+
+        let pawn = layer.querySelector(`[data-pawn="${ov.key}"]`);
+        if (!pawn) {
+          pawn = document.createElement('div');
+          pawn.className = `pawn p-${col}`;
+          pawn.setAttribute('data-pawn', ov.key);
+          pawn.innerHTML = '<div class="pawn-shadow"></div><div class="pawn-body"></div>';
+          layer.appendChild(pawn);
+        }
+
+        pawn.classList.remove('movable');
+        const leftPct = ((ov.c + 0.5) / 15) * 100;
+        const topPct = ((ov.r + 0.5) / 15) * 100;
+        pawn.style.left = `${leftPct}%`;
+        pawn.style.top = `${topPct}%`;
+        pawn.style.transform = 'translate(-50%, -50%)';
+        pawn.style.zIndex = 35;
+
+        const body = pawn.querySelector('.pawn-body');
+        const shadow = pawn.querySelector('.pawn-shadow');
+        if (body) {
+          body.style.transform = `translateY(-${ov.liftPct.toFixed(1)}%) scale(${ov.scale.toFixed(3)})`;
+        }
+        if (shadow) {
+          shadow.style.transform = `scale(${(1 + ov.arc * 0.45).toFixed(2)})`;
+          shadow.style.opacity = `${(1 - ov.arc * 0.55).toFixed(2)}`;
+        }
+      }
 
       layer.querySelectorAll('[data-pawn]').forEach(el => {
         if (!activeKeys.has(el.getAttribute('data-pawn'))) el.remove();
